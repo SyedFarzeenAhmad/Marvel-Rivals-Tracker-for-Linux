@@ -1,0 +1,8 @@
+# Rust build output
+/target
+
+# Generated eBPF skeleton (produced by build.rs from src/bpf/tracker.bpf.c)
+/src/bpf/tracker.skel.rs
+
+# Editor noise
+*.swp

@@ -1,0 +1,23 @@
+[package]
+name = "mr-tracker"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-intrusion eBPF UDP telemetry tap for Marvel Rivals on Linux (phase 1: capture bridge)"
+# The userspace daemon is MIT/Apache; note that the compiled eBPF object itself is
+# licensed GPL (see SEC(\"license\") in src/bpf/tracker.bpf.c) because the ring-buffer
+# helpers it calls are GPL-only kernel symbols.
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+libbpf-rs = "0.26"
+libc = "0.2"
+
+[build-dependencies]
+libbpf-cargo = "0.26"
+
+[profile.release]
+# A small, fast daemon — keep symbols out of the way but stay debuggable enough.
+opt-level = 2
